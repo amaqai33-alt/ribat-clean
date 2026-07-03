@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Official Government/Bank Color System - White & Red */
+    --brand: #7B1A1A;
+    --brand-dark: #5C1212;
+    --brand-light: #FDF2F2;
+    --brand-hover: #9B2A2A;
+    --gold: #8B7355;
+    --gold-light: #F5F0E8;
+    --bg: #FFFFFF;
+    --bg-gray: #F7F8FA;
+    --surface: #FFFFFF;
+    --text: #1A1A2E;
+    --text-secondary: #4A4A5A;
+    --text-muted: #8A8A9A;
+    --border: #E2E4E8;
+    --border-light: #EEEFF2;
+    --error: #C41E3A;
+    --success: #1B7A3D;
+    --warning: #B8860B;
+    
+    /* shadcn vars */
+    --background: 0 0% 100%;
+    --foreground: 240 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 20% 10%;
+    --primary: 0 65% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 240 20% 10%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 240 10% 60%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 240 20% 10%;
+    --destructive: 348 75% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border-shadcn: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 65% 29%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #1A1A2E;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* ===== OFFICIAL STYLE COMPONENTS ===== */
+  
+  /* Container - wide and centered */
+  .container-fluid {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  /* Cards - flat, no shadow, thin border */
+  .card-base {
+    background: #FFFFFF;
+    border: 1px solid #E2E4E8;
+    border-radius: 0.25rem;
+    overflow: hidden;
+  }
+
+  .card-hover {
+    transition: border-color 0.15s ease;
+  }
+
+  .card-hover:hover {
+    border-color: #7B1A1A;
+  }
+
+  /* Buttons - rectangular, flat */
+  .btn-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #7B1A1A;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #7B1A1A;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn-brand:hover {
+    background-color: #5C1212;
+  }
+
+  .btn-brand:active {
+    background-color: #4A0E0E;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: #7B1A1A;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #7B1A1A;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-outline:hover {
+    background-color: #FDF2F2;
+  }
+
+  /* Inputs - rectangular border */
+  .input-field {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    background: #FFFFFF;
+    border: 1px solid #E2E4E8;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    color: #1A1A2E;
+    transition: border-color 0.15s ease;
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: #7B1A1A;
+  }
+
+  .input-field::placeholder {
+    color: #8A8A9A;
+  }
+
+  /* Tables */
+  .table-official {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table-official th {
+    background: #F7F8FA;
+    color: #1A1A2E;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-align: right;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #E2E4E8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .table-official td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #EEEFF2;
+    font-size: 0.875rem;
+    color: #1A1A2E;
+  }
+
+  .table-official tr:hover td {
+    background: #FDF2F2;
+  }
+
+  /* Section headers */
+  .section-header {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: #1A1A2E;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #7B1A1A;
+    display: inline-block;
+  }
+
+  /* Status badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.125rem;
+  }
+
+  .badge-primary {
+    background: #FDF2F2;
+    color: #7B1A1A;
+    border: 1px solid #F5C6C6;
+  }
+
+  .badge-success {
+    background: #F0F9F1;
+    color: #1B7A3D;
+    border: 1px solid #B8E0C4;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: #E2E4E8;
+    margin: 1.5rem 0;
+  }
+
+  /* Sidebar */
+  .sidebar-nav {
+    background: #FFFFFF;
+    border-left: 1px solid #E2E4E8;
+  }
+
+  .sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4A4A5A;
+    border-right: 3px solid transparent;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .sidebar-nav-item:hover {
+    background: #FDF2F2;
+    color: #7B1A1A;
+  }
+
+  .sidebar-nav-item.active {
+    background: #FDF2F2;
+    color: #7B1A1A;
+    border-right-color: #7B1A1A;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-brand {
+    color: #7B1A1A;
+  }
+  .text-brand-dark {
+    color: #5C1212;
+  }
+  .text-muted-official {
+    color: #8A8A9A;
+  }
+  .bg-brand {
+    background-color: #7B1A1A;
+  }
+  .bg-brand-light {
+    background-color: #FDF2F2;
+  }
+  .bg-gray {
+    background-color: #F7F8FA;
+  }
+  .border-brand {
+    border-color: #7B1A1A;
+  }
+  .border-official {
+    border-color: #E2E4E8;
+  }
+  .shadow-card {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .font-cairo {
+    font-family: 'Cairo', sans-serif;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F8FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0D2D8;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A0A2A8;
+}
